@@ -1,14 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard</title>
-  <link rel="stylesheet" href="styles.css">
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inventory Dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  
+  <div class="dashboard">
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="navbar-left">
+        <button id="toggleSidebar" aria-label="Toggle sidebar"><span class="material-icons">menu</span></button>
+        <h2 class="logo"><span class="material-icons">inventory_2</span><span>Dashboard</span></h2>
+      </div>
+
+      <div class="navbar-center">
+        <div class="search-box">
+          <span class="material-icons">search</span>
+          <input id="search" type="text" placeholder="Search inventory..."/>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="themeToggle" aria-label="Toggle theme"><span class="material-icons">dark_mode</span></button>
+        <div class="user">👤 Gokul</div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <a href="#" class="nav-link active"><span class="material-icons">home</span><span>Home</span></a>
+        <a href="#" class="nav-link"><span class="material-icons">inventory_2</span><span>Inventory</span></a>
+        <a href="#" class="nav-link"><span class="material-icons">local_shipping</span><span>Shipments</span></a>
+        <a href="#" class="nav-link"><span class="material-icons">group</span><span>Suppliers</span></a>
+        <a href="#" class="nav-link"><span class="material-icons">bar_chart</span><span>Reports</span></a>
+        <a href="#" class="nav-link"><span class="material-icons">settings</span><span>Settings</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- KPI Cards -->
+      <section class="kpi-cards">
+        <div class="card" id="stockValue">Stock Value: 0</div>
+        <div class="card" id="lowStock">Low Stock: 0</div>
+        <div class="card" id="activeShipments">Active Shipments: 0</div>
+        <div class="card" id="onTime">On-Time %: 0%</div>
+      </section>
+
+      <!-- Content -->
+      <section class="content">
+        <div class="glass-card">
+          <h3>Inventory</h3>
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Inbound</th>
+                <th>Outbound</th>
+                <th>On-hand Stock</th>
+                <th>Reorder Point</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="glass-card">
+          <h3>Shipments</h3>
+          <div class="img-wrap">
+            <img src="assets/Shipments.png" alt="shipments">
+            <div class="img-caption">Last 30 days</div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3>Alerts</h3>
+          <ul id="alerts"></ul>
+        </div>
+
+        <div class="glass-card">
+          <h3>Trends</h3>
+          <div class="img-wrap">
+            <img src="assets/logistics.png" alt="trends">
+            <div class="img-caption">Weekly trends</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
